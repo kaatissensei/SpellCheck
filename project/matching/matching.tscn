@@ -73,6 +73,7 @@ theme_override_font_sizes/font_size = 50
 toggle_mode = true
 button_group = ExtResource("4_pvn26")
 text = "English"
+text_overrun_behavior = 5
 autowrap_mode = 3
 script = ExtResource("5_0n81w")
 
@@ -86,6 +87,7 @@ theme_override_font_sizes/font_size = 50
 toggle_mode = true
 button_group = ExtResource("4_pvn26")
 text = "English"
+text_overrun_behavior = 5
 script = ExtResource("5_0n81w")
 
 [node name="LeftVocab3" type="Button" parent="MarginContainer/CardContainer/LeftVocabContainer" unique_id=333201498 groups=["left_cards", "vocab_cards"]]
@@ -98,6 +100,7 @@ theme_override_font_sizes/font_size = 50
 toggle_mode = true
 button_group = ExtResource("4_pvn26")
 text = "English"
+text_overrun_behavior = 5
 script = ExtResource("5_0n81w")
 
 [node name="LeftVocab4" type="Button" parent="MarginContainer/CardContainer/LeftVocabContainer" unique_id=924977618 groups=["left_cards", "vocab_cards"]]
@@ -110,6 +113,7 @@ theme_override_font_sizes/font_size = 50
 toggle_mode = true
 button_group = ExtResource("4_pvn26")
 text = "English"
+text_overrun_behavior = 5
 script = ExtResource("5_0n81w")
 
 [node name="LeftVocab5" type="Button" parent="MarginContainer/CardContainer/LeftVocabContainer" unique_id=1511712554 groups=["left_cards", "vocab_cards"]]
@@ -122,7 +126,7 @@ theme_override_font_sizes/font_size = 50
 toggle_mode = true
 button_group = ExtResource("4_pvn26")
 text = "English"
-text_overrun_behavior = 1
+text_overrun_behavior = 5
 clip_text = true
 script = ExtResource("5_0n81w")
 
@@ -142,7 +146,7 @@ theme_override_font_sizes/font_size = 50
 toggle_mode = true
 button_group = ExtResource("6_r17st")
 text = "英語"
-text_overrun_behavior = 4
+text_overrun_behavior = 5
 script = ExtResource("5_0n81w")
 
 [node name="RightVocab2" type="Button" parent="MarginContainer/CardContainer/RightVocabContainer" unique_id=2087256345 groups=["right_cards", "vocab_cards"]]
@@ -155,7 +159,7 @@ theme_override_font_sizes/font_size = 50
 toggle_mode = true
 button_group = ExtResource("6_r17st")
 text = "英語"
-text_overrun_behavior = 4
+text_overrun_behavior = 5
 script = ExtResource("5_0n81w")
 
 [node name="RightVocab3" type="Button" parent="MarginContainer/CardContainer/RightVocabContainer" unique_id=2072123817 groups=["right_cards", "vocab_cards"]]
@@ -168,7 +172,7 @@ theme_override_font_sizes/font_size = 50
 toggle_mode = true
 button_group = ExtResource("6_r17st")
 text = "英語"
-text_overrun_behavior = 4
+text_overrun_behavior = 5
 script = ExtResource("5_0n81w")
 
 [node name="RightVocab4" type="Button" parent="MarginContainer/CardContainer/RightVocabContainer" unique_id=1076959290 groups=["right_cards", "vocab_cards"]]
@@ -181,7 +185,7 @@ theme_override_font_sizes/font_size = 50
 toggle_mode = true
 button_group = ExtResource("6_r17st")
 text = "英語"
-text_overrun_behavior = 4
+text_overrun_behavior = 5
 script = ExtResource("5_0n81w")
 
 [node name="RightVocab5" type="Button" parent="MarginContainer/CardContainer/RightVocabContainer" unique_id=447630541 groups=["right_cards", "vocab_cards"]]
@@ -194,7 +198,7 @@ theme_override_font_sizes/font_size = 50
 toggle_mode = true
 button_group = ExtResource("6_r17st")
 text = "英語"
-text_overrun_behavior = 4
+text_overrun_behavior = 5
 script = ExtResource("5_0n81w")
 
 [node name="Combo_Text" type="RichTextLabel" parent="." unique_id=89360207]
