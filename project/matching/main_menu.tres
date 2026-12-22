@@ -1,0 +1,4 @@
+[gd_resource type="Theme" format=3 uid="uid://5xm53t4yho77"]
+
+[resource]
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)

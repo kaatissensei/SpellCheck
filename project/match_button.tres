@@ -1,0 +1,97 @@
+[gd_resource type="Theme" format=3 uid="uid://26pekx5odvb2"]
+
+[ext_resource type="FontFile" uid="uid://cb3y2lj6o0j73" path="res://assets/NotoSansJP-Medium.ttf" id="1_n8el7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_470mv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2m8ph"]
+bg_color = Color(0.21176471, 0.5411765, 0.85490197, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.13725491, 0.16078432, 0.6156863, 1)
+border_blend = true
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_470mv"]
+bg_color = Color(0.211765, 0.239216, 0.290196, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.136547, 0.159107, 0.192948, 1)
+border_blend = true
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a2l2q"]
+bg_color = Color(0.16576451, 0.18660656, 0.22829801, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.136547, 0.159107, 0.192948, 1)
+border_blend = true
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gsqoc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_58jnp"]
+bg_color = Color(0.31185, 0.31185, 0.311849, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.219501, 0.219501, 0.219501, 1)
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_466ly"]
+bg_color = Color(0.227877, 0.639973, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.177906, 0.517441, 5.77569e-07, 1)
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[resource]
+default_font = ExtResource("1_n8el7")
+Button/colors/font_color = Color(0.926806, 0.926806, 0.926806, 1)
+Button/colors/font_outline_color = Color(0.113665, 0.113665, 0.113665, 1)
+Button/font_sizes/font_size = 100
+Button/styles/focus = SubResource("StyleBoxEmpty_470mv")
+Button/styles/hover = SubResource("StyleBoxFlat_2m8ph")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_2m8ph")
+Button/styles/normal = SubResource("StyleBoxFlat_470mv")
+Button/styles/pressed = SubResource("StyleBoxFlat_a2l2q")
+LineEdit/colors/selection_color = Color(0.501961, 0.501961, 0.501961, 0)
+LineEdit/font_sizes/font_size = 100
+LineEdit/fonts/font = ExtResource("1_n8el7")
+LineEdit/styles/focus = SubResource("StyleBoxEmpty_gsqoc")
+LineEdit/styles/normal = null
+ProgressBar/styles/background = SubResource("StyleBoxFlat_58jnp")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_466ly")
+RichTextLabel/colors/default_color = Color(0.941176, 0.941176, 0.862745, 1)
+RichTextLabel/font_sizes/bold_font_size = 100
+RichTextLabel/font_sizes/bold_italics_font_size = 100
+RichTextLabel/font_sizes/italics_font_size = 100
+RichTextLabel/font_sizes/mono_font_size = 100
+RichTextLabel/font_sizes/normal_font_size = 100
+TextEdit/font_sizes/font_size = 100

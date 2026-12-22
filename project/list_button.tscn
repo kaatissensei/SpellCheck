@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://dm3ul3p5ohrxu"]
 
+[ext_resource type="Script" uid="uid://58ulpxkkvkxc" path="res://list_button.gd" id="1_xstty"]
 [ext_resource type="Texture2D" uid="uid://csrxwyh30v455" path="res://images/ui/TimeAttackClearIcon_300.png" id="1_y5b0f"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gl8q8"]
 
 [node name="ListButton" type="Button" unique_id=2136578534]
+custom_minimum_size = Vector2(200, 500)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -15,6 +17,9 @@ size_flags_vertical = 3
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 32
 theme_override_styles/focus = SubResource("StyleBoxEmpty_gl8q8")
+text = "
+"
+script = ExtResource("1_xstty")
 
 [node name="BestTime" type="Button" parent="." unique_id=979634086]
 visible = false
@@ -22,10 +27,14 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -242.0
-offset_right = 242.0
-offset_bottom = 145.0
+offset_left = -242.33215
+offset_top = -4.0
+offset_right = 234.33301
+offset_bottom = 141.0
 grow_horizontal = 2
+scale = Vector2(0.6, 0.6)
+pivot_offset_ratio = Vector2(0.5, 0)
+theme_override_constants/icon_max_width = 90
 theme_override_font_sizes/font_size = 100
 text = "0:00.0"
 icon = ExtResource("1_y5b0f")
@@ -42,7 +51,7 @@ grow_horizontal = 2
 
 [node name="Control" type="Control" parent="HBoxContainer" unique_id=890416707]
 layout_mode = 2
-size_flags_horizontal = 6
+size_flags_horizontal = 3
 
 [node name="Star" type="TextureRect" parent="HBoxContainer/Control" unique_id=1450151115]
 custom_minimum_size = Vector2(100, 160)

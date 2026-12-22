@@ -7,22 +7,24 @@ extends Node
 #@onready var req := $HTTPRequest
 
 var json = JSON.new()
-var path = "user://My_SpellCheck_lists.json"
+
 
 var data = {}
 
 func _ready() -> void:
+	Main.SAVE_MANAGER = %SaveManager
 	#upload_button.pressed.connect(_on_upload_pressed)
 	file_access_web.loaded.connect(_on_file_loaded)
 	#file_access_web.loaded.connect(_on_file_loaded)
 	#file_access_web.error.connect(_on_error)
+	load_cookie(Main.times_path)
 
 
 func _download_file(file_to_dl):
 		JavaScriptBridge.download_buffer(file_to_dl.to_utf8_buffer(), "My_vocab_list.txt", "text/plain")
 
 #Called from file access web's _on_file_loaded
-func json_to_list(json_text):
+func json_to_list(file_name: String, json_text):
 	#var json = JSON.new()
 	var error = json.parse(json_text)
 	if error == OK:
@@ -30,17 +32,19 @@ func json_to_list(json_text):
 		var list_arr = json.data
 		
 		#Check if there are two lists contained
-		if typeof(list_arr) == TYPE_ARRAY && list_arr.size() > 1:
-			%MyList.import_list(list_arr)
-		else:
-			%MyList.import_single_list(list_arr[0])
-			#%MyList.load_list_with_vocab(list_arr.Name, list_arr.List)
-			
+		if file_name == "My_SpellCheck_lists.json":
+			if typeof(list_arr) == TYPE_ARRAY && list_arr.size() > 1:
+				%MyList.import_list(list_arr)
+			else:
+				%MyList.import_single_list(list_arr[0])
+				#%MyList.load_list_with_vocab(list_arr.Name, list_arr.List)
+		elif file_name == "RecordTimes.json":
+			Main.record_times_array = %MyList.convert_to_dict_array(list_arr)
 		#for list in list_arr:
 			#print("Name: %s" % list.Name)
 			#print("Words: %s" % str(list.List))
-	else:
-		print("JSON Parse Error: ", json.get_error_message(), " at line ", json.get_error_line())
+	#else:
+		#print("JSON Parse Error: ", json.get_error_message(), " at line ", json.get_error_line())
 
 #Download lists
 func export_list(my_lists: Array):
@@ -58,19 +62,32 @@ func export_list(my_lists: Array):
 	else:
 		print("JSON Parse Error: ", json.get_error_message(), " in ", json_string, " at line ", json.get_error_line())
 
-func save_cookie(my_lists: Array):
+func export_times(my_times: Array):
+	var json_string = JSON.stringify(my_times, "\t")
+	var error = json.parse(json_string)
+	if error == OK:
+		JavaScriptBridge.download_buffer(json_string.to_utf8_buffer(), "RecordTimes.json", "text/plain")
+	else:
+		print("JSON Parse Error: ", json.get_error_message(), " in ", json_string, " at line ", json.get_error_line())
+
+func save_cookie(my_lists: Array, filepath: String = Main.my_lists_path):
 	var json_string = JSON.stringify(my_lists, "\t")
 	#var json = JSON.new()
 	var error = json.parse(json_string)
 	if error == OK:
-		var file = FileAccess.open(path, FileAccess.WRITE)
+		var file = FileAccess.open(filepath, FileAccess.WRITE)
 		file.store_string(json_string)
 
-func load_cookie():
-	if FileAccess.file_exists(path):
-		var file = FileAccess.open(path, FileAccess.READ)
+func load_cookie(filepath: String = Main.my_lists_path):
+	if FileAccess.file_exists(filepath):
+		var file = FileAccess.open(filepath, FileAccess.READ)
 		var json_txt = file.get_as_text()
-		json_to_list(json_txt)
+		var file_name = filepath.substr(7) #after user://
+		json_to_list(file_name, json_txt)
+		print("Loaded %s" % filepath)
+	else:
+		FileAccess.open(filepath, FileAccess.WRITE)
+		print("%s has been created." % filepath)
 
 
 #WEB FILE ACCESS FUNCTIONS ------------------------------------------------\
@@ -90,17 +107,6 @@ func _on_upload_pressed() -> void:
 		file_access_web.open(".json")
 	else:
 		pass
-		#var path = "res://"
-		#var filename = "PercentBalloonTest.csv"
-		#var file := FileAccess.open(path.path_join(filename), FileAccess.READ)
-		#if file == null:
-			#var error_str: String = error_string(FileAccess.get_open_error())
-			#push_warning("Couldn't open file because: %s" % error_str)
-		#print(file)
-		#Main.csvFile = file
-		#Main.parse_csv()
-		#load_question_menu()
-		#%DEBUG.text = Main.csvArray
 
 #func _on_progress(current_bytes: int, total_bytes: int) -> void:
 #	pass
@@ -109,7 +115,7 @@ func _on_upload_pressed() -> void:
 
 func _on_file_loaded(_file_name: String, _type: String, base64_data: String) -> void:
 	var utf8_data: String = Marshalls.base64_to_utf8(base64_data)
-	json_to_list(utf8_data)
+	json_to_list(_file_name, utf8_data)
 
 	
 	#var file = FileAccess.open(path, FileAccess.WRITE)

@@ -1,0 +1,277 @@
+[gd_scene format=3 uid="uid://dkx1tjexeetn3"]
+
+[ext_resource type="Script" uid="uid://bbhtla8dvw4if" path="res://matching/control.gd" id="1_1bvp3"]
+[ext_resource type="ButtonGroup" uid="uid://cbkldkyghdbew" path="res://matching/eng_vocab_btns.tres" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://kan7vqo22ooc" path="res://matching/matching.gd" id="2_lquwl"]
+[ext_resource type="ButtonGroup" uid="uid://c8kxipsalnny0" path="res://matching/jp_vocab_btns.tres" id="3_h2yge"]
+[ext_resource type="Theme" uid="uid://hwydebsyhm38" path="res://main_theme.tres" id="3_xi426"]
+[ext_resource type="Script" uid="uid://bof4a2jw72iqv" path="res://matching/card_script.gd" id="5_7mycd"]
+
+[sub_resource type="Gradient" id="Gradient_n6hn0"]
+colors = PackedColorArray(0.277514, 0.277503, 0.325496, 1, 0.113665, 0.113665, 0.113665, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tmvws"]
+gradient = SubResource("Gradient_n6hn0")
+fill_to = Vector2(0, 1)
+
+[node name="Node2D" type="Control" unique_id=1718601614]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Control" type="CanvasLayer" parent="." unique_id=540894561]
+unique_name_in_owner = true
+script = ExtResource("1_1bvp3")
+
+[node name="ColorRect" type="TextureRect" parent="Control" unique_id=228808729]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_tmvws")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/ColorRect" unique_id=1534143107]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 200
+
+[node name="CardContainer" type="HBoxContainer" parent="Control/ColorRect/MarginContainer" unique_id=1438133609]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 100
+script = ExtResource("2_lquwl")
+
+[node name="LeftVocabContainer" type="VBoxContainer" parent="Control/ColorRect/MarginContainer/CardContainer" unique_id=1751023071]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="LeftVocab1" type="Button" parent="Control/ColorRect/MarginContainer/CardContainer/LeftVocabContainer" unique_id=1617215133 groups=["left_cards"]]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_xi426")
+theme_override_font_sizes/font_size = 70
+toggle_mode = true
+button_group = ExtResource("2_h2yge")
+text = "English"
+script = ExtResource("5_7mycd")
+
+[node name="LeftVocab2" type="Button" parent="Control/ColorRect/MarginContainer/CardContainer/LeftVocabContainer" unique_id=1180308032 groups=["left_cards"]]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_xi426")
+theme_override_font_sizes/font_size = 70
+toggle_mode = true
+button_group = ExtResource("2_h2yge")
+text = "pizza"
+script = ExtResource("5_7mycd")
+
+[node name="LeftVocab3" type="Button" parent="Control/ColorRect/MarginContainer/CardContainer/LeftVocabContainer" unique_id=333201498 groups=["left_cards"]]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_xi426")
+theme_override_font_sizes/font_size = 70
+toggle_mode = true
+button_group = ExtResource("2_h2yge")
+text = "dog"
+script = ExtResource("5_7mycd")
+
+[node name="LeftVocab4" type="Button" parent="Control/ColorRect/MarginContainer/CardContainer/LeftVocabContainer" unique_id=924977618 groups=["left_cards"]]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_xi426")
+theme_override_font_sizes/font_size = 70
+toggle_mode = true
+button_group = ExtResource("2_h2yge")
+text = "swimming pool"
+script = ExtResource("5_7mycd")
+
+[node name="LeftVocab5" type="Button" parent="Control/ColorRect/MarginContainer/CardContainer/LeftVocabContainer" unique_id=1511712554 groups=["left_cards"]]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_xi426")
+theme_override_font_sizes/font_size = 70
+toggle_mode = true
+button_group = ExtResource("2_h2yge")
+text = "traffic accident"
+text_overrun_behavior = 1
+clip_text = true
+script = ExtResource("5_7mycd")
+
+[node name="RightVocabContainer" type="VBoxContainer" parent="Control/ColorRect/MarginContainer/CardContainer" unique_id=1960147220]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="RightVocab1" type="Button" parent="Control/ColorRect/MarginContainer/CardContainer/RightVocabContainer" unique_id=678301087 groups=["right_cards"]]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_xi426")
+theme_override_font_sizes/font_size = 70
+toggle_mode = true
+button_group = ExtResource("3_h2yge")
+text = "英語"
+script = ExtResource("5_7mycd")
+
+[node name="RightVocab2" type="Button" parent="Control/ColorRect/MarginContainer/CardContainer/RightVocabContainer" unique_id=2087256345 groups=["right_cards"]]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_xi426")
+theme_override_font_sizes/font_size = 70
+toggle_mode = true
+button_group = ExtResource("3_h2yge")
+text = "英語"
+script = ExtResource("5_7mycd")
+
+[node name="RightVocab3" type="Button" parent="Control/ColorRect/MarginContainer/CardContainer/RightVocabContainer" unique_id=2072123817 groups=["right_cards"]]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_xi426")
+theme_override_font_sizes/font_size = 70
+toggle_mode = true
+button_group = ExtResource("3_h2yge")
+text = "英語"
+script = ExtResource("5_7mycd")
+
+[node name="RightVocab4" type="Button" parent="Control/ColorRect/MarginContainer/CardContainer/RightVocabContainer" unique_id=1076959290 groups=["right_cards"]]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_xi426")
+theme_override_font_sizes/font_size = 70
+toggle_mode = true
+button_group = ExtResource("3_h2yge")
+text = "英語"
+script = ExtResource("5_7mycd")
+
+[node name="RightVocab5" type="Button" parent="Control/ColorRect/MarginContainer/CardContainer/RightVocabContainer" unique_id=447630541 groups=["right_cards"]]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_xi426")
+theme_override_font_sizes/font_size = 70
+toggle_mode = true
+button_group = ExtResource("3_h2yge")
+text = "英語"
+script = ExtResource("5_7mycd")
+
+[node name="Debug_L" type="VBoxContainer" parent="Control/ColorRect" unique_id=1785204587]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 114.0
+offset_top = 99.0
+offset_right = 191.0
+offset_bottom = 552.0
+
+[node name="L1" type="RichTextLabel" parent="Control/ColorRect/Debug_L" unique_id=1475758874]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 26
+
+[node name="L2" type="RichTextLabel" parent="Control/ColorRect/Debug_L" unique_id=1211416382]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 26
+
+[node name="L3" type="RichTextLabel" parent="Control/ColorRect/Debug_L" unique_id=1536609822]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 26
+
+[node name="L4" type="RichTextLabel" parent="Control/ColorRect/Debug_L" unique_id=731386886]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 26
+
+[node name="L5" type="RichTextLabel" parent="Control/ColorRect/Debug_L" unique_id=388807791]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 26
+
+[node name="Debug_R" type="VBoxContainer" parent="Control/ColorRect" unique_id=731405598]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 981.0
+offset_top = 111.0
+offset_right = 1082.0
+offset_bottom = 552.0
+
+[node name="R1" type="RichTextLabel" parent="Control/ColorRect/Debug_R" unique_id=649625805]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+
+[node name="R2" type="RichTextLabel" parent="Control/ColorRect/Debug_R" unique_id=1135330266]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+
+[node name="R3" type="RichTextLabel" parent="Control/ColorRect/Debug_R" unique_id=1861352823]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+
+[node name="R4" type="RichTextLabel" parent="Control/ColorRect/Debug_R" unique_id=915619354]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+
+[node name="R5" type="RichTextLabel" parent="Control/ColorRect/Debug_R" unique_id=1355413271]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+
+[node name="Debug_Buffer" type="RichTextLabel" parent="Control/ColorRect" unique_id=546612331]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Combo_Text" type="RichTextLabel" parent="Control/ColorRect" unique_id=1907143772]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 205.0
+offset_top = 9.0
+offset_right = 439.0
+offset_bottom = 66.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 40
+text = "Combo x0"
+
+[connection signal="pressed" from="Control/ColorRect/MarginContainer/CardContainer/LeftVocabContainer/LeftVocab1" to="Control" method="set_left_guess" binds= [1]]
+[connection signal="pressed" from="Control/ColorRect/MarginContainer/CardContainer/LeftVocabContainer/LeftVocab2" to="Control" method="set_left_guess" binds= [2]]
+[connection signal="pressed" from="Control/ColorRect/MarginContainer/CardContainer/LeftVocabContainer/LeftVocab3" to="Control" method="set_left_guess" binds= [3]]
+[connection signal="pressed" from="Control/ColorRect/MarginContainer/CardContainer/LeftVocabContainer/LeftVocab4" to="Control" method="set_left_guess" binds= [4]]
+[connection signal="pressed" from="Control/ColorRect/MarginContainer/CardContainer/LeftVocabContainer/LeftVocab5" to="Control" method="set_left_guess" binds= [5]]
+[connection signal="pressed" from="Control/ColorRect/MarginContainer/CardContainer/RightVocabContainer/RightVocab1" to="Control" method="set_right_guess" binds= [1]]
+[connection signal="pressed" from="Control/ColorRect/MarginContainer/CardContainer/RightVocabContainer/RightVocab2" to="Control" method="set_right_guess" binds= [2]]
+[connection signal="pressed" from="Control/ColorRect/MarginContainer/CardContainer/RightVocabContainer/RightVocab3" to="Control" method="set_right_guess" binds= [3]]
+[connection signal="pressed" from="Control/ColorRect/MarginContainer/CardContainer/RightVocabContainer/RightVocab4" to="Control" method="set_right_guess" binds= [4]]
+[connection signal="pressed" from="Control/ColorRect/MarginContainer/CardContainer/RightVocabContainer/RightVocab5" to="Control" method="set_right_guess" binds= [5]]
