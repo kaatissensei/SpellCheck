@@ -18,10 +18,8 @@
 [ext_resource type="Script" uid="uid://1ku5al82vgct" path="res://scripts/sql_controller.gd" id="12_3wx56"]
 [ext_resource type="Texture2D" uid="uid://ccv56d1fqjl7e" path="res://images/ui/PaperIcon_300.svg" id="12_uolxd"]
 [ext_resource type="Texture2D" uid="uid://dv12dt8x71hvy" path="res://images/ui/Back icon.svg" id="13_uolxd"]
-[ext_resource type="Texture2D" uid="uid://d2ai7kya0ygxd" path="res://images/ui/MatchingIcon_300.svg" id="14_tnp44"]
 [ext_resource type="Script" uid="uid://c7dnf821jvm1x" path="res://scripts/my_list.gd" id="16_mkej7"]
 [ext_resource type="Texture2D" uid="uid://bldcpbj0mrm6" path="res://images/ui/checkbox_checked.svg" id="17_3ohd7"]
-[ext_resource type="PackedScene" uid="uid://3pwaq187lyos" path="res://matching/matching.tscn" id="17_6lyji"]
 [ext_resource type="FontFile" uid="uid://cb3y2lj6o0j73" path="res://assets/NotoSansJP-Medium.ttf" id="17_cj2sj"]
 [ext_resource type="Texture2D" uid="uid://b4jhjm67f7xvt" path="res://images/ui/SaveIcon200.svg" id="17_y8od1"]
 [ext_resource type="Texture2D" uid="uid://w3abrj16e4k7" path="res://images/ui/Dropdown_filled.svg" id="18_75ux1"]
@@ -118,8 +116,6 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y1bqk"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jy0k8"]
 texture = SubResource("GradientTexture2D_006op")
@@ -288,16 +284,6 @@ script = ExtResource("1_coeig")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1382325893]
 
-[node name="BG" type="TextureRect" parent="CanvasLayer" unique_id=144742383]
-z_index = -100
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("GradientTexture2D_006op")
-
 [node name="QuizScene" type="Control" parent="CanvasLayer" unique_id=1592451180]
 unique_name_in_owner = true
 layout_mode = 3
@@ -309,7 +295,6 @@ grow_vertical = 2
 script = ExtResource("2_qkgq2")
 
 [node name="BG" type="TextureRect" parent="CanvasLayer/QuizScene" unique_id=2056609951]
-z_index = -20
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -319,7 +304,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_006op")
 
-[node name="SpellingUI" type="BoxContainer" parent="CanvasLayer/QuizScene" unique_id=702413864]
+[node name="HBoxContainer" type="BoxContainer" parent="CanvasLayer/QuizScene" unique_id=702413864]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -327,18 +312,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="LBuffer" type="Control" parent="CanvasLayer/QuizScene/SpellingUI" unique_id=792737821]
+[node name="LBuffer" type="Control" parent="CanvasLayer/QuizScene/HBoxContainer" unique_id=792737821]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/QuizScene/SpellingUI" unique_id=2042974500]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/QuizScene/HBoxContainer" unique_id=2042974500]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 
-[node name="TimerDisplayCenter" type="RichTextLabel" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer" unique_id=1672430183]
+[node name="TimerDisplayCenter" type="RichTextLabel" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer" unique_id=1672430183]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -351,7 +336,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("9_g8vj4")
 
-[node name="NumberBoxes" type="MarginContainer" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer" unique_id=913642941]
+[node name="NumberBoxes" type="MarginContainer" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer" unique_id=913642941]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
@@ -361,88 +346,88 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 250
 theme_override_constants/margin_bottom = 20
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes" unique_id=377625684]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes" unique_id=377625684]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 theme_override_constants/separation = 15
 
-[node name="Button" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=505715224]
+[node name="Button" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=505715224]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button2" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=1002922989]
+[node name="Button2" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=1002922989]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button3" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=911006503]
+[node name="Button3" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=911006503]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button4" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=400792642]
+[node name="Button4" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=400792642]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button5" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=1826683707]
+[node name="Button5" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=1826683707]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button6" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=647905539]
+[node name="Button6" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=647905539]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button7" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=2067232428]
+[node name="Button7" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=2067232428]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button8" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=2056727180]
+[node name="Button8" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=2056727180]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button9" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=393397600]
+[node name="Button9" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=393397600]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button10" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=1911846445]
+[node name="Button10" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=1911846445]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button11" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=2136933078]
+[node name="Button11" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=2136933078]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button12" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=417779005]
+[node name="Button12" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=417779005]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button13" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=2045283765]
+[node name="Button13" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=2045283765]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button14" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=1737320368]
+[node name="Button14" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=1737320368]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="Button15" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=112358315]
+[node name="Button15" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/NumberBoxes/HBoxContainer" unique_id=112358315]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_avy18")
 
-[node name="WordNumber" type="RichTextLabel" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer" unique_id=72664310]
+[node name="WordNumber" type="RichTextLabel" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer" unique_id=72664310]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -455,7 +440,7 @@ text = "5/12"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TimerProgress" type="ProgressBar" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer" unique_id=429226468]
+[node name="TimerProgress" type="ProgressBar" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer" unique_id=429226468]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(1500, 0)
@@ -465,7 +450,7 @@ theme = ExtResource("2_nwt03")
 theme_override_colors/font_color = Color(0, 0, 0, 0)
 value = 80.0
 
-[node name="WordToSpell" type="RichTextLabel" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer" unique_id=1133353172]
+[node name="WordToSpell" type="RichTextLabel" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer" unique_id=1133353172]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -476,14 +461,14 @@ theme_override_font_sizes/normal_font_size = 95
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer" unique_id=426074189]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer" unique_id=426074189]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/margin_left = 200
 theme_override_constants/margin_right = 200
 
-[node name="Underline" type="LineEdit" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/MarginContainer" unique_id=31756350]
+[node name="Underline" type="LineEdit" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/MarginContainer" unique_id=31756350]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -497,7 +482,7 @@ max_length = 20
 keep_editing_on_text_submit = true
 caret_blink = true
 
-[node name="SpellingInput" type="LineEdit" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/MarginContainer" unique_id=1992643045]
+[node name="SpellingInput" type="LineEdit" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/MarginContainer" unique_id=1992643045]
 unique_name_in_owner = true
 z_index = 1
 layout_mode = 2
@@ -509,7 +494,7 @@ max_length = 20
 keep_editing_on_text_submit = true
 caret_blink = true
 
-[node name="Button" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/MarginContainer" unique_id=1796470174]
+[node name="Button" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/MarginContainer" unique_id=1796470174]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_tya4r")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_tya4r")
@@ -517,12 +502,12 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_tya4r")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_tya4r")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_tya4r")
 
-[node name="Control" type="Control" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer" unique_id=960369369]
+[node name="Control" type="Control" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer" unique_id=960369369]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.1
 
-[node name="Margin" type="MarginContainer" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer" unique_id=70204291]
+[node name="Margin" type="MarginContainer" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer" unique_id=70204291]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 400
@@ -530,11 +515,11 @@ theme_override_constants/margin_top = 70
 theme_override_constants/margin_right = 400
 theme_override_constants/margin_bottom = 70
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/Margin" unique_id=82831092]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/Margin" unique_id=82831092]
 layout_mode = 2
 theme_override_constants/separation = 50
 
-[node name="Pass" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/Margin/HBoxContainer" unique_id=1575393230]
+[node name="Pass" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/Margin/HBoxContainer" unique_id=1575393230]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
@@ -548,7 +533,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_ip23a")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_3040f")
 text = "Pass"
 
-[node name="Enter" type="Button" parent="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/Margin/HBoxContainer" unique_id=1251971954]
+[node name="Enter" type="Button" parent="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/Margin/HBoxContainer" unique_id=1251971954]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
@@ -562,15 +547,10 @@ theme_override_styles/hover = ExtResource("4_avy18")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_ptblg")
 text = "Enter"
 
-[node name="RBuffer" type="Control" parent="CanvasLayer/QuizScene/SpellingUI" unique_id=737554600]
+[node name="RBuffer" type="Control" parent="CanvasLayer/QuizScene/HBoxContainer" unique_id=737554600]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="MatchingScene" parent="CanvasLayer/QuizScene" unique_id=1718601614 instance=ExtResource("17_6lyji")]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
 
 [node name="ResultsPopup" type="TextureRect" parent="CanvasLayer/QuizScene" unique_id=137327537]
 unique_name_in_owner = true
@@ -715,7 +695,6 @@ icon_alignment = 1
 
 [node name="TimerDisplay" type="RichTextLabel" parent="CanvasLayer/QuizScene" unique_id=1466631381]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 offset_left = 145.0
 offset_top = 14.0
@@ -793,41 +772,17 @@ text = "Spell Check"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StudyMargin" type="MarginContainer" parent="CanvasLayer/MainMenu/StartMenu" unique_id=2027868547]
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -218.5
-offset_bottom = -53.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 350
-theme_override_constants/margin_right = 350
-
-[node name="Study" type="Button" parent="CanvasLayer/MainMenu/StartMenu/StudyMargin" unique_id=1067316287]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-tooltip_text = "自分のペースで単語を勉強しよう。"
-mouse_default_cursor_shape = 2
-theme = ExtResource("2_nwt03")
-theme_override_font_sizes/font_size = 100
-theme_override_styles/focus = SubResource("StyleBoxEmpty_ptblg")
-text = "Study"
-
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MainMenu/StartMenu" unique_id=1972605147]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 448.0
+offset_top = 349.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 75
+theme_override_constants/margin_bottom = 100
 
 [node name="ModeSelect" type="BoxContainer" parent="CanvasLayer/MainMenu/StartMenu/MarginContainer" unique_id=1770141000]
 layout_mode = 2
@@ -860,33 +815,18 @@ text = "Time Attack"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MatchingBtn" type="Button" parent="CanvasLayer/MainMenu/StartMenu/MarginContainer/ModeSelect" unique_id=1604719488]
-custom_minimum_size = Vector2(300, 400)
+[node name="Study" type="Button" parent="CanvasLayer/MainMenu/StartMenu/MarginContainer/ModeSelect" unique_id=1067316287]
+custom_minimum_size = Vector2(0, 630)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+size_flags_stretch_ratio = 1.2
 tooltip_text = "自分のペースで単語を勉強しよう。"
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_nwt03")
-theme_override_font_sizes/font_size = 100
+theme_override_font_sizes/font_size = 150
 theme_override_styles/focus = SubResource("StyleBoxEmpty_ptblg")
-icon = ExtResource("14_tnp44")
-icon_alignment = 1
-vertical_icon_alignment = 0
-
-[node name="MatchingTxt" type="RichTextLabel" parent="CanvasLayer/MainMenu/StartMenu/MarginContainer/ModeSelect/MatchingBtn" unique_id=236580026]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -126.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/normal_font_size = 75
-text = "Matching"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "Study"
 
 [node name="PracticeTest" type="Button" parent="CanvasLayer/MainMenu/StartMenu/MarginContainer/ModeSelect" unique_id=1242889965]
 custom_minimum_size = Vector2(300, 400)
@@ -1025,7 +965,6 @@ text = "5 min."
 
 [node name="ModeSelect" type="HBoxContainer" parent="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin" unique_id=1942148906]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 theme_override_constants/separation = 50
 
@@ -1145,24 +1084,16 @@ text = "My List"
 
 [node name="UnitSelect" type="GridContainer" parent="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin" unique_id=113215408]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 672)
+visible = false
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
 theme_override_constants/h_separation = 40
 theme_override_constants/v_separation = 20
 columns = 5
 
-[node name="ListSelectTop" type="ScrollContainer" parent="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin" unique_id=1370400673]
+[node name="ListSelect" type="GridContainer" parent="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin" unique_id=1037174747]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-
-[node name="ListSelect" type="GridContainer" parent="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin/ListSelectTop" unique_id=1037174747]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
 columns = 5
 
 [node name="HomeBtn" type="Button" parent="CanvasLayer/MainMenu/ListSelectMenu" unique_id=1956546257]
@@ -1409,10 +1340,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -765.0
-offset_top = -220.0
-offset_right = -169.0
-offset_bottom = -80.0
+offset_left = -800.0
+offset_top = -217.0
+offset_right = -204.0
+offset_bottom = -76.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_default_cursor_shape = 2
@@ -1470,76 +1401,6 @@ theme_override_font_sizes/font_size = 50
 toggle_mode = true
 text = "Tiếng Việt"
 icon_alignment = 1
-
-[node name="BestPanel" type="Panel" parent="CanvasLayer/MainMenu/ReadyMenu" unique_id=1478695336]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -855.0
-offset_top = 135.0
-offset_right = -80.0
-offset_bottom = 813.0
-grow_horizontal = 0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_y1bqk")
-
-[node name="BestTimeLbl" type="RichTextLabel" parent="CanvasLayer/MainMenu/ReadyMenu/BestPanel" unique_id=660354605]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 152.0
-grow_horizontal = 2
-theme_override_font_sizes/normal_font_size = 100
-text = "Best time:"
-scroll_active = false
-horizontal_alignment = 1
-
-[node name="BestTimeTxt" type="RichTextLabel" parent="CanvasLayer/MainMenu/ReadyMenu/BestPanel" unique_id=2084111107]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 111.0
-offset_bottom = 281.0
-grow_horizontal = 2
-theme_override_font_sizes/normal_font_size = 100
-text = "0:00"
-scroll_active = false
-horizontal_alignment = 1
-
-[node name="BestScoreLbl" type="RichTextLabel" parent="CanvasLayer/MainMenu/ReadyMenu/BestPanel" unique_id=851728421]
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -47.0
-offset_bottom = 84.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 100
-text = "Best score:"
-scroll_active = false
-horizontal_alignment = 1
-
-[node name="BestScoreTxt" type="RichTextLabel" parent="CanvasLayer/MainMenu/ReadyMenu/BestPanel" unique_id=344787386]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = 64.0
-offset_bottom = 211.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 100
-bbcode_enabled = true
-text = "0"
-scroll_active = false
-horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="CanvasLayer/MainMenu" unique_id=912049427]
 visible = false
@@ -1981,20 +1842,27 @@ layout_mode = 1
 anchors_preset = 0
 script = ExtResource("19_r4vei")
 
-[connection signal="focus_entered" from="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/MarginContainer/SpellingInput" to="CanvasLayer/QuizScene" method="_on_spelling_input_focus_entered"]
-[connection signal="pressed" from="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/MarginContainer/Button" to="CanvasLayer/QuizScene" method="_focus_on_SpellingInput"]
-[connection signal="pressed" from="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/Margin/HBoxContainer/Pass" to="CanvasLayer/QuizScene" method="_skip_question"]
-[connection signal="pressed" from="CanvasLayer/QuizScene/SpellingUI/VBoxContainer/Margin/HBoxContainer/Enter" to="CanvasLayer/QuizScene" method="_check_answer"]
+[connection signal="focus_entered" from="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/MarginContainer/SpellingInput" to="CanvasLayer/QuizScene" method="_on_spelling_input_focus_entered"]
+[connection signal="pressed" from="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/MarginContainer/Button" to="CanvasLayer/QuizScene" method="_focus_on_SpellingInput"]
+[connection signal="pressed" from="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/Margin/HBoxContainer/Pass" to="CanvasLayer/QuizScene" method="_skip_question"]
+[connection signal="pressed" from="CanvasLayer/QuizScene/HBoxContainer/VBoxContainer/Margin/HBoxContainer/Enter" to="CanvasLayer/QuizScene" method="_check_answer"]
 [connection signal="pressed" from="CanvasLayer/QuizScene/ResultsPopup/TryAgain" to="CanvasLayer/QuizScene" method="_redo_quiz"]
 [connection signal="pressed" from="CanvasLayer/QuizScene/ResultsPopup/BackToLists" to="CanvasLayer/QuizScene" method="_back_to_lists"]
 [connection signal="pressed" from="CanvasLayer/QuizScene/HomeBtn" to="CanvasLayer/QuizScene" method="_back_to_home"]
 [connection signal="toggled" from="CanvasLayer/QuizScene/SwitchLang" to="CanvasLayer/QuizScene" method="_change_language"]
 [connection signal="pressed" from="CanvasLayer/QuizScene/Restart" to="CanvasLayer/QuizScene" method="_redo_quiz"]
-[connection signal="pressed" from="CanvasLayer/MainMenu/StartMenu/StudyMargin/Study" to="." method="_set_mode" binds= [0]]
 [connection signal="pressed" from="CanvasLayer/MainMenu/StartMenu/MarginContainer/ModeSelect/TimeAttack" to="." method="_set_mode" binds= [1]]
-[connection signal="pressed" from="CanvasLayer/MainMenu/StartMenu/MarginContainer/ModeSelect/MatchingBtn" to="." method="_set_mode" binds= [3]]
+[connection signal="pressed" from="CanvasLayer/MainMenu/StartMenu/MarginContainer/ModeSelect/Study" to="." method="_set_mode" binds= [0]]
 [connection signal="pressed" from="CanvasLayer/MainMenu/StartMenu/MarginContainer/ModeSelect/PracticeTest" to="." method="_set_mode" binds= [2]]
 [connection signal="toggled" from="CanvasLayer/MainMenu/StartMenu/LaguageBtn" to="." method="_toggle_vietnamese"]
+[connection signal="pressed" from="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin/MarginContainer/TimeLimitSelect/1min" to="." method="_set_test_time" binds= [1]]
+[connection signal="pressed" from="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin/MarginContainer/TimeLimitSelect/2min" to="." method="_set_test_time" binds= [2]]
+[connection signal="pressed" from="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin/MarginContainer/TimeLimitSelect/3min" to="." method="_set_test_time" binds= [3]]
+[connection signal="pressed" from="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin/MarginContainer/TimeLimitSelect/4min" to="." method="_set_test_time" binds= [4]]
+[connection signal="pressed" from="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin/MarginContainer/TimeLimitSelect/5min" to="." method="_set_test_time" binds= [5]]
+[connection signal="pressed" from="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin/ModeSelect/TimeAttack" to="." method="_set_mode" binds= [1]]
+[connection signal="pressed" from="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin/ModeSelect/Study" to="." method="_set_mode" binds= [0]]
+[connection signal="pressed" from="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin/ModeSelect/PracticeTest" to="." method="_set_mode" binds= [2]]
 [connection signal="pressed" from="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin/GradeSelectTop/GradeSelect/Grade1" to="." method="_set_grade" binds= [1]]
 [connection signal="pressed" from="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin/GradeSelectTop/GradeSelect/Grade2" to="." method="_set_grade" binds= [2]]
 [connection signal="pressed" from="CanvasLayer/MainMenu/ListSelectMenu/ListSelectMargin/GradeSelectTop/GradeSelect/Grade3" to="." method="_set_grade" binds= [3]]

@@ -8,13 +8,12 @@ var wait_time : float
 var stopwatch_mode = false
 
 func _ready() -> void:
-	Main.TIMER_DISPLAY = %TimerDisplay
 	wait_time = Main.wait_time
 
 #Stopwatch
 func _process(delta: float) -> void:
 	var game_mode = Main.game_mode
-	if game_mode == 1 or game_mode == 3:
+	if game_mode == 1:
 		if stopwatch_running:
 			time_elapsed += delta
 			update_display(time_elapsed)
@@ -37,10 +36,8 @@ func _format_seconds(time : float, use_milliseconds : bool = false) -> String:
 		return "%02d:%02d" % [minutes, seconds]
 
 	var milliseconds := fmod(time, 1) * 100
-	if minutes < 1:
-		return "%02d.%03ds" % [seconds, milliseconds]
-	else:
-		return "%01d:%02d.%03d" % [minutes, seconds, milliseconds]
+
+	return "%02d:%02d:%02d" % [minutes, seconds, milliseconds]
 
 #----- TIMER FUNCTIONS -----
 func _start_timer(time : float = Main.wait_time):
@@ -64,6 +61,3 @@ func _reset_time():
 
 func _on_timer_timeout() -> void:
 	print("Time's Up")
-	
-func get_elapsed_time() -> float:
-	return time_elapsed

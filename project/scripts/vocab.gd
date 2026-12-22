@@ -21,7 +21,7 @@ func _init(vocab_array: Array[String] = ["0", "Eng", "", "日本語", "3", "0", 
 ##Format: English, PoS, Japanese, Grade, Page, Unit
 
 func populate_vocab(vocab_array) :
-	#print(vocab_array)
+	print(vocab_array)
 	id = vocab_array[0].to_int()
 	english = vocab_array[1]
 	part_of_speech = vocab_array[2]

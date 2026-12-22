@@ -1,4 +1,3 @@
-#quiz_scene.gd
 extends Control
 
 var current_list : Array[Vocab]
@@ -19,15 +18,15 @@ var result_answer_row = load("res://result_box.tscn")
 var LIST_BTN = preload("res://list_button.tscn"
 )
 
-#func _ready() -> void:
-	#$MatchingScene.show_score.connect(show_score)
+func _ready() -> void:
+	pass
 	#load_list(3,0)
 	#%CSVHandler.load_default_csv()
 
 func _gui_input(event):
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ENTER:
+	if event is InputEventKey and event.pressed and event.scancode == KEY_ENTER:
 		%Enter.emit_signal("pressed")  # Simulate button press.
-	if event is InputEventKey and event.pressed and event.keycode == KEY_SPACE:
+	if event is InputEventKey and event.pressed and event.scancode == KEY_SPACE:
 		%Pass.emit_signal("pressed")
 
 func load_list(grade: int = Main.current_grade, unit: String = Main.current_unit, page_num: int = Main.current_page):
@@ -41,30 +40,16 @@ func load_list(grade: int = Main.current_grade, unit: String = Main.current_unit
 		v_list = %MyList._get_my_vocab_lists(page_num)
 	Main.set_list_array(v_list)
 
-func _start_matching():
-	%ListSelectMenu.visible = false
-	%MatchingScene.visible = true
 	
-	%MatchingScene.start_matching()
-
 func _start_quiz(_grade: int = Main.current_grade, 
 				_unit: String = Main.current_unit, _page_num: int = Main.current_page):
-	if Main.game_mode == 3: #matching
-		%MainMenu.visible = false
-		$SpellingUI.visible = false
-		%TimerDisplay.visible = true
-		%TimerDisplay._start_stopwatch()
-		_start_matching()
-		return
-	
+	##Moved to ready_quiz: ##reset_quiz() load_list(grade, unit, page_num) load_array()
 	if Main.game_mode == 2 || Main.game_mode == 0: #test or study
 		shuffled_list.resize(test_word_num)
 		resize_arrays(test_word_num)
 	%MainMenu.visible = false
 	load_word()
 	%TimerDisplay.visible = false
-	$SpellingUI.visible = true
-	$MatchingScene.visible = false
 	%SpellingInput.grab_focus()
 	match Main.game_mode:
 		0: #study
@@ -74,11 +59,8 @@ func _start_quiz(_grade: int = Main.current_grade,
 			%TimerDisplay._start_stopwatch()
 		2: #test
 			%TimerDisplay._start_timer(Main.wait_time)
-		_:
-			return
 
 func _ready_list():
-	var current_game_mode = Main.game_mode
 	reset_quiz()
 	load_list()
 	load_array()
@@ -95,7 +77,7 @@ func _ready_list():
 
 	populate_list_preview()
 	_change_test_word_num(10)
-	
+	##WIP
 	#Change TestWordNumber slider vals
 	%TestWordNumber.max_value = current_list.size()
 	%TestWordNumber.tick_count = current_list.size() - 4 # min_value + 1
@@ -110,12 +92,13 @@ func _ready_list():
 		%TestWordNumber.min_value = 1
 		%TestWordNumber.max_value = current_list.size()
 		
-	#Set to max if game_mode is test, timed, or matching
-	if current_game_mode != 2: #study
+	#Set to max if game_mode is study or timed
+	if Main.game_mode == 0: #study
+		%TestWordNumber.value = current_list.size()
+	elif Main.game_mode == 1: #timed
 		%TestWordNumber.value = current_list.size()
 	
-	
-	match current_game_mode:
+	match Main.game_mode:
 		0: #study
 			%TestTimer.visible = false
 			%TestWordNumber.visible = true
@@ -125,23 +108,6 @@ func _ready_list():
 		2: #test
 			%TestTimer.visible = true
 			%TestWordNumber.visible = true
-		3: #matching
-			%TestTimer.visible = false
-			%TestWordNumber.visible = false
-
-	%BestPanel.visible = !%TestTimer.visible and !%TestWordNumber.visible
-	if Main.current_record:
-		var score_text
-		if Main.current_record["best_is_perfect"]:
-			score_text = "[color=GOLD]%d[/color]" % Main.current_record["best_score"]
-		else:
-			score_text = str(Main.current_record["best_score"])
-		
-		%BestPanel/BestScoreTxt.text = score_text
-		%BestPanel/BestTimeTxt.text = %TimerDisplay._format_seconds(Main.current_record["best_time"],true)
-	else:
-		%BestPanel/BestScoreTxt.text = "-"
-		%BestPanel/BestTimeTxt.text = "-"
 
 func _switch_ready_language(toggled : bool):
 	for i in range(%ListPreviewBoxes.get_children().size()):
@@ -227,8 +193,11 @@ func _skip_question():
 
 #This method is only called if unanswered_array isn't empty
 func next_question():	
-	if current_number < test_word_num: #twn formerly list_size
+	if current_number < test_word_num - 1: #twn formerly list_size
 		#if unanswered_array[current_number + 1] == false:
+		current_number += 1
+		load_word()
+	elif current_number == test_word_num - 1:
 		current_number += 1
 		load_word()
 	else:
@@ -246,7 +215,7 @@ func _check_answer():
 
 	if %SpellingInput.text != "":
 		#Trim input
-		var guess: String = regex.sub(%SpellingInput.text,"",true).strip_edges().replace("'", "’")
+		var guess: String = regex.sub(%SpellingInput.text,"",true).strip_edges()
 		guess_array[current_number-1] = guess
 		if guess == regex.sub(current_word.english, "", true).strip_edges():
 			#make something green
@@ -256,8 +225,8 @@ func _check_answer():
 			is_correct(false)
 			num_mistakes += 1
 			correct_array[current_number - 1] = false
-			#print(guess)
-			#print(current_word.english.strip_edges().replace("’","'").replace("～",""))
+			print(guess)
+			print(current_word.english.strip_edges().replace("’","'").replace("～",""))
 		
 		unanswered_array.erase(current_number)
 		if unanswered_array.size() != 0:
@@ -283,33 +252,19 @@ func get_hint():
 
 func show_score():
 	var time_result = ""
-	var total: int = shuffled_list.size()
-	var new_score: int = total - num_mistakes
-	var final_time : float
-	
 	match Main.game_mode:
 		1: #timed
 			%TimerDisplay._stop_stopwatch()
 			%TimerDisplay.visible = false
 			time_result = "Time: %s  " % %TimerDisplay.text
-			final_time = %TimerDisplay.get_elapsed_time()
-			Main.submit_time(final_time, new_score, num_mistakes == 0)
 		2: #test
 			%TimerDisplay._stop_timer()
-		#3: # matching
-			#%TimerDisplay._stop_stopwatch()
-			#%TimerDisplay.visible = false
-			#final_time = %TimerDisplay.get_elapsed_time()
-			#time_result = "Time: %s" % %TimerDisplay.text
-			#Main.submit_time(Main.current_grade, Main.current_unit, Main.current_page, final_time, new_score, Match.combo == Match.max_combo)
-		#
 	%ResultsPopup.visible = true
 	Main.game_paused = true
-	%WordToSpell.text = "%sScore: %d/%d" % [time_result, new_score, total]
-	%ResultsScore.text = "%sScore: %d/%d" % [time_result, new_score, total]
+	var total: int = shuffled_list.size()
+	%WordToSpell.text = "%sScore: %d/%d" % [time_result, total - num_mistakes, total]
+	%ResultsScore.text = "%sScore: %d/%d" % [time_result, total - num_mistakes, total]
 	
-	if Main.game_mode == 3: #matching
-		return
 	for i in range(test_word_num):
 		var new_row = result_answer_row.instantiate()
 		%ResultAnswers.add_child(new_row)
@@ -326,7 +281,6 @@ func show_score():
 		new_row._load(row_num, japanese_text, answer_text)
 
 
-
 func _back_to_home() -> void:
 	%ResultsPopup.visible = false
 	_go_home()
@@ -337,7 +291,7 @@ func _go_home():
 	#Switch Main Menu back to unit select
 	%StartMenu.visible = true
 	%GradeSelectTop.visible = false
-	%ListSelectTop.visible = false
+	%ListSelect.visible = false
 	%UnitSelect.visible = false
 	%ListSelectMenu.visible = false
 	%ReadyMenu.visible = false
