@@ -13,6 +13,7 @@ var include_grade : Array[bool] = [true, true, true]
 var current_list_name : String = "My List"
 var current_list_ids : Array = []
 var current_list_index : int = 0
+var my_lists_path : String = "user://My_SpellCheck_lists.json"
 
 var in_edit_mode : bool = false
 var my_lists : Array[Dictionary]
@@ -130,7 +131,7 @@ func edit_result_boxes():
 func save_list():
 	_save_my_list_name(current_list_name)
 	_save_my_list_ids(current_list_ids)
-	%SaveManager.save_cookie(my_lists)
+	%SaveManager.save_cookie(my_lists,my_lists_path)
 
 func _select_list(index: int) -> void:
 	var MLND = %MyListNameDropdown
@@ -207,11 +208,21 @@ func convert_to_dict_array(input_array: Array) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	
 	for element in input_array:
-		if typeof(element) == TYPE_DICTIONARY:
-			# Safe to add as Dictionary
-			result.append(element)
-		else:
-			push_warning("Skipping non-dictionary element: %s" % str(element))
+		if element is Dictionary:
+			result.append({
+				"grade": int(element.get("grade", 0)),
+				"unit": String(element.get("unit", 0)),
+				"page_num": int(element.get("page_num", 0)),
+				"time": float(element.get("time", 0.0)),
+				"time_score": int(element.get("time_score", 0)),
+				"time_is_perfect": bool(element.get("time_is_perfect", 0)),
+				"match_time": float(element.get("match_time", 0)),
+				"match_combo": int(element.get("match_combo", 0)),
+				"match_is_perfect": bool(element.get("match_is_perfect", false))
+			})
+		#else:
+			#push_warning("Skipping non-dictionary element: %s" % str(element))
+			
 	return result
 
 func _get_my_vocab_lists(list_num: int = -1):

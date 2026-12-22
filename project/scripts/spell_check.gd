@@ -4,6 +4,8 @@ var unit_lists : Array[Array]
 var unit_names : Array[String]
 var LIST_BTN = preload("res://list_button.tscn")
 
+var list_max_rows : int = 6
+
 func _ready() -> void:
 	get_list_options(3,4)
 	pass
@@ -65,14 +67,11 @@ func _select_list(page_num: int):
 	#%MainMenu.visible = false
 	#%QuizScene._start_quiz(Main.current_grade, Main.current_unit, page_num)
 	%ListSelectMenu.visible = false
-	Main.current_screen = "ReadyMenu"
-	_open_ready_menu()
 	
-	#Switch Main Menu back to unit select
-	#show_list_select_menus(%GradeSelect)
+	_open_ready_menu()
 
-func _select_unit(new_unit_num: String) -> void:
-	Main.current_unit = new_unit_num
+func _select_unit(new_unit: String) -> void:
+	Main.current_unit = new_unit.substr(0, 3).replace("-", "").replace("(", "")
 	for vlist in %ListSelect.get_children():
 		vlist.queue_free()
 		
@@ -81,9 +80,9 @@ func _select_unit(new_unit_num: String) -> void:
 	else:
 		get_list_options(Main.current_grade, int(Main.current_unit))
 	%UnitSelect.visible = false
-	%ListSelect.visible = true
+	%ListSelectTop.visible = true
 	%ListSelectMenuText.text = "Which list?"
-	Main.current_screen = "ListSelect"
+	Main.current_screen = "ListSelectTop"
 	var unit_pages : Array[int]
 	if Main.use_my_list:
 		#use custom list
@@ -95,7 +94,7 @@ func _select_unit(new_unit_num: String) -> void:
 				create_list_button(list, i)
 				i += 1
 	else:
-		unit_pages = $SQLController._get_page_nums(new_unit_num)
+		unit_pages = $SQLController._get_page_nums(new_unit)
 		for page in unit_pages:
 			var list : Array[Vocab] = $SQLController.get_vocab_list(page)
 			create_list_button(list)
@@ -110,7 +109,9 @@ func _select_unit(new_unit_num: String) -> void:
 func create_list_button(list : Array[Vocab], _custom_page: int = 0):
 		var new_btn = LIST_BTN.instantiate()
 		%ListSelect.add_child(new_btn)
-		new_btn.text = Main.array_to_str(list, 6, true, _custom_page) #6 is limit, which should not be hardcoded like this
+		#Check for Record Times
+		new_btn.check_for_records(list)
+		new_btn.text = Main.array_to_str(list, list_max_rows, true, _custom_page)
 		if !Main.use_my_list:
 			new_btn.name = "p%dVocab" % list[0].page_num
 			new_btn.connect("pressed", _select_list.bind(list[0].page_num))
@@ -131,6 +132,9 @@ func _set_mode(new_mode):
 		2: #test
 			new_game_mode = Main.Game_Mode.test
 			%TimerProgress.visible = true
+		3: #matching
+			new_game_mode = Main.Game_Mode.matching
+			%TimerProgress.visible = false
 	
 	show_list_select_menus(%GradeSelectTop)
 	Main.set_game_mode(new_game_mode)
@@ -157,7 +161,7 @@ func show_list_select_menus(selected_menu : Control):
 	%ModeSelect.visible = false
 	%GradeSelectTop.visible = false
 	%UnitSelect.visible = false
-	%ListSelect.visible = false
+	%ListSelectTop.visible = false
 	
 	selected_menu.visible = true
 	match selected_menu.name:
@@ -165,26 +169,25 @@ func show_list_select_menus(selected_menu : Control):
 			%ListSelectMenuText.text = "Which grade?"
 		"UnitSelect":
 			%ListSelectMenuText.text = "Which unit?"
-		"ListSelect":
+		"ListSelectTop":
 			%ListSelectMenuText.text = "Which list?"
 		"TimeLimitSelect":
 			%ListSelectMenuText.text = "Set timer."
 	Main.current_screen = selected_menu.name
 
 func _go_back(current_screen: String = Main.current_screen):
-	print(current_screen)
 	match current_screen:
-		"GradeSelect":
+		"GradeSelectTop":
 			%QuizScene._go_home()
 		"UnitSelect":
 			show_list_select_menus(%GradeSelectTop)
-		"ListSelect":
+		"ListSelectTop":
 			if Main.use_my_list:
 				%MyList.visible = true
 			else:
 				show_list_select_menus(%UnitSelect)
 		"ReadyMenu":
-			show_list_select_menus(%ListSelect)
+			show_list_select_menus(%ListSelectTop)
 			%ListSelectMenu.visible = true
 			%ReadyMenu.visible = false
 
