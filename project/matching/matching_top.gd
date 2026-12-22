@@ -30,7 +30,7 @@ func reset():
 func set_left_guess(guess : int):
 	if left_chosen:
 		left_chosen = false
-		Main.left_guess = 0
+		left_guess = 0
 	else:
 		left_chosen = true
 		left_guess = guess
