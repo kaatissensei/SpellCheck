@@ -111,13 +111,13 @@ func create_list_button(list : Array[Vocab], _custom_page: int = 0):
 		%ListSelect.add_child(new_btn)
 		#Check for Record Times
 		new_btn.check_for_records(list)
-		new_btn.text = Main.array_to_str(list, list_max_rows, true, _custom_page)
+		new_btn.set_btn_text(Main.array_to_str(list, list_max_rows, true, _custom_page))
 		if !Main.use_my_list:
 			new_btn.name = "p%dVocab" % list[0].page_num
-			new_btn.connect("pressed", _select_list.bind(list[0].page_num))
+			new_btn.get_child(1).connect("pressed", _select_list.bind(list[0].page_num))
 		else:
 			new_btn.name = %MyList.my_lists[Main.current_page].Name
-			new_btn.connect("pressed", _select_list.bind(_custom_page))
+			new_btn.get_child(1).connect("pressed", _select_list.bind(_custom_page))
 			
 
 func _set_mode(new_mode):
