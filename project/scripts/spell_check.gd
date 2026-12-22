@@ -114,10 +114,10 @@ func create_list_button(list : Array[Vocab], _custom_page: int = 0):
 		new_btn.set_btn_text(Main.array_to_str(list, list_max_rows, true, _custom_page))
 		if !Main.use_my_list:
 			new_btn.name = "p%dVocab" % list[0].page_num
-			new_btn.get_child(1).connect("pressed", _select_list.bind(list[0].page_num))
+			new_btn.get_child(0).connect("pressed", _select_list.bind(list[0].page_num))
 		else:
 			new_btn.name = %MyList.my_lists[Main.current_page].Name
-			new_btn.get_child(1).connect("pressed", _select_list.bind(_custom_page))
+			new_btn.get_child(0).connect("pressed", _select_list.bind(_custom_page))
 			
 
 func _set_mode(new_mode):
