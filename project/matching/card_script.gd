@@ -2,7 +2,7 @@
 extends Button
 
 var fade_time : float
-var default_theme : Theme = load("res://main_theme.tres")
+var default_theme : Theme = load("res://match_button.tres")
 var correct_theme : Theme = load("res://matching/match_correct_theme.tres")
 var incorrect_theme : Theme = load("res://matching/match_incorrect_theme.tres")
 
