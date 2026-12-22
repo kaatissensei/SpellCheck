@@ -17,28 +17,6 @@ mouse_filter = 2
 mouse_default_cursor_shape = 2
 script = ExtResource("1_xstty")
 
-[node name="BestTime" type="Button" parent="." unique_id=979634086]
-visible = false
-z_index = 5
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -242.33215
-offset_top = -4.0
-offset_right = 234.33301
-offset_bottom = 141.0
-grow_horizontal = 2
-scale = Vector2(0.6, 0.6)
-pivot_offset_ratio = Vector2(0.5, 0)
-mouse_filter = 2
-theme_override_constants/icon_max_width = 90
-theme_override_font_sizes/font_size = 100
-text = "0:00.0"
-icon = ExtResource("1_y5b0f")
-flat = true
-expand_icon = true
-
 [node name="ListButton" type="Button" parent="." unique_id=1867021509]
 layout_mode = 1
 anchors_preset = 15
@@ -47,3 +25,28 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 35
+
+[node name="BestTime" type="CenterContainer" parent="." unique_id=1288556698]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 91.0
+grow_horizontal = 2
+
+[node name="BestTimeBtn" type="Button" parent="BestTime" unique_id=979634086]
+z_index = 5
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/icon_max_width = 64
+theme_override_font_sizes/font_size = 60
+text = "0:00.0"
+icon = ExtResource("1_y5b0f")
+flat = true
+expand_icon = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BestTime" unique_id=515955714]
+visible = false
+layout_mode = 2

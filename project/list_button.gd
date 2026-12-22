@@ -40,6 +40,6 @@ func check_for_records(list : Array[Vocab]) -> void:
 				if best_time > 0 and is_perfect:
 					$ListButton.text = "\n" + txt
 					$BestTime.visible = true
-					time_string = Main.TIMER_DISPLAY._format_seconds(record["time"])
-					$BestTime.text = "%s" % time_string
+					time_string = Main.TIMER_DISPLAY._format_seconds(record[time_var])
+					$BestTime/BestTimeBtn.text = "%s" % time_string
 				
