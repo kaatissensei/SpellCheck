@@ -31,12 +31,12 @@ corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a2l2q"]
-bg_color = Color(0.16576451, 0.18660656, 0.22829801, 1)
+bg_color = Color(0.22300753, 0.563304, 0.9999861, 1)
 border_width_left = 10
 border_width_top = 10
 border_width_right = 10
 border_width_bottom = 10
-border_color = Color(0.136547, 0.159107, 0.192948, 1)
+border_color = Color(0.18146634, 0.307605, 0.99999887, 1)
 border_blend = true
 corner_radius_top_left = 30
 corner_radius_top_right = 30
